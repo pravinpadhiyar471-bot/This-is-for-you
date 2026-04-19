@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ✨</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* White ki jagah ek pyara sa Gradient */
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 350px;
+            position: relative;
+            z-index: 10;
+        }
+        h1 { font-size: 22px; color: #444; margin-bottom: 30px; line-height: 1.4; }
+        .btn-box { display: flex; justify-content: center; gap: 20px; }
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #yesBtn { background: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255,77,109,0.3); }
+        #noBtn { background: #6c757d; color: white; position: relative; }
+        .result { display: none; font-size: 19px; color: #d63384; font-weight: bold; animation: pop 0.5s ease; }
+        
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: float 3s linear forwards;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="content">
+            <h1>Waise, Krunal ke baare mein kya khayal hai? <br> Thoda bohot pasand karti ho? ✨</h1>
+            <div class="btn-box">
+                <button id="yesBtn" onclick="showLove()">Haan</button>
+                <button id="noBtn" onmouseover="move()">Nahi</button>
+            </div>
+        </div>
+        <div id="msg" class="result">
+            "Pata tha... 😉 <br><br>
+            Ab jab 'Yes' bol hi diya hai, toh aaj ke din ki sabse pyaari smile de do! <br> Bas wahi kaafi hai. ✨"
+        </div>
+    </div>
+
+    <script>
+        function move() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function showLove() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('msg').style.display = 'block';
+            
+            // Hearts create karne ka loop
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.duration = Math.random() * 2 + 2 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 3000);
+        }
+    </script>
+</body>
+</html>
